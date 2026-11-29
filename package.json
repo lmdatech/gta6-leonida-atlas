@@ -14,10 +14,10 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node scripts/finalize-build.mjs",
+    "build": "pnpm run typecheck && vite build && node scripts/finalize-build.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4330",
     "start": "vite preview --host 127.0.0.1 --port 4330",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node ./node_modules/typescript-native/bin/tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -55,6 +55,7 @@
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
+    "typescript-native": "npm:typescript@7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.2"
   },
