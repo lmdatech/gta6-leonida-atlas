@@ -2,15 +2,15 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogueFromSnapshot, markerToPlace } from '../../src/data/catalogue';
 
-const snapshot = JSON.parse(readFileSync(new URL('../../public/assets/street-leonida/maps/gtadb-landmarks-5c1d69f.json', import.meta.url), 'utf8'));
+const snapshot = JSON.parse(readFileSync(new URL('../../public/assets/street-leonida/maps/gtadb-landmarks-b1dcf10.json', import.meta.url), 'utf8'));
 
 describe('Atlas searchable catalogue', () => {
-  it('retains all 3,431 community records and six regions, including 91 unpositioned records', () => {
+  it('retains all 5,066 community records and six regions, including 90 unpositioned records', () => {
     const places = catalogueFromSnapshot(snapshot);
-    expect(places).toHaveLength(3437);
-    expect(places.filter(p => p.position === null)).toHaveLength(91);
+    expect(places).toHaveLength(5072);
+    expect(places.filter(p => p.position === null)).toHaveLength(90);
     expect(places.filter(p => p.layerId === 'regions')).toHaveLength(6);
-    expect(new Set(places.map(p => p.id)).size).toBe(3437);
+    expect(new Set(places.map(p => p.id)).size).toBe(5072);
   });
   it('uses only source game coordinates and keeps approximate and uncertain evidence explicit', () => {
     const places = catalogueFromSnapshot(snapshot);
@@ -20,7 +20,7 @@ describe('Atlas searchable catalogue', () => {
       expect(result.source.license).toBe('CC BY 4.0');
       expect(result.evidence).not.toBe('personal');
     }
-    expect(places.find(p => p.id === 'L1')).toMatchObject({ evidence: 'uncertain', layerId: 'uncertain' });
+    expect(places.find(p => p.id === 'L130')).toMatchObject({ evidence: 'uncertain', layerId: 'uncertain' });
     expect(places.find(p => p.id === 'region:vice-city')).toMatchObject({ title: 'Vice City', evidence: 'approximate' });
   });
   it('rejects malformed or duplicate source records instead of manufacturing empty data', () => {
