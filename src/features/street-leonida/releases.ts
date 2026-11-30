@@ -11,6 +11,21 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.8.4",
+    date: "2026-11-30",
+    title: "Expanded GTADB landmark catalogue",
+    summary:
+      "5,066 community landmarks, up from 3,431, with every previous identifier retained.",
+    status: "public",
+    highlights: [
+      "The November 29 GTADB catalogue adds 1,635 records and updates 1,389 existing ones. Positions remain approximate.",
+      "All previous landmark IDs stay valid for favorites, collections and notes.",
+    ],
+    verification: [
+      "The release workflow checks the production build and browser flows in Chromium and WebKit.",
+    ],
+  },
+  {
     version: "v0.8.3",
     date: "2026-11-30",
     title: "Release publishing and license notices",
