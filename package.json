@@ -1,16 +1,16 @@
 {
   "name": "gta6-leonida-atlas",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "private": false,
   "type": "module",
   "license": "AGPL-3.0-only",
   "description": "Standalone local-first community map and optional 3D explorer for Leonida.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/navanem/gta6-leonida-atlas.git"
+    "url": "git+https://github.com/lmdatech/gta6-leonida-atlas.git"
   },
   "bugs": {
-    "url": "https://github.com/navanem/gta6-leonida-atlas/issues"
+    "url": "https://github.com/lmdatech/gta6-leonida-atlas/issues"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

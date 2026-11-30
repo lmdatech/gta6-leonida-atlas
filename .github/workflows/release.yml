@@ -40,7 +40,7 @@ jobs:
 
   publish:
     needs: validate
-    if: github.repository == 'navanem/gta6-leonida-atlas'
+    if: github.event.repository.fork == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

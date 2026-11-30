@@ -11,6 +11,7 @@ import {
 describe('Leonida Atlas release history', () => {
   it('retains every release since v0.5.0 in newest-first order across the changelog and documentation', async () => {
     expect(LEONIDA_ATLAS_RELEASES.map((release) => release.version)).toEqual([
+      'v0.8.3',
       'v0.8.2',
       'v0.8.1',
       'v0.8.0',
@@ -21,8 +22,8 @@ describe('Leonida Atlas release history', () => {
       'v0.5.0',
     ]);
     expect(latestLeonidaAtlasRelease).toMatchObject({
-      version: 'v0.8.2',
-      date: '2026-11-17',
+      version: 'v0.8.3',
+      date: '2026-11-30',
       status: 'public',
     });
     const markup = renderToStaticMarkup(
@@ -49,7 +50,7 @@ describe('Leonida Atlas release history', () => {
     expect(markup).toContain('Release history');
     for (const release of LEONIDA_ATLAS_RELEASES) {
       expect(markup).toContain(
-        `https://github.com/navanem/gta6-leonida-atlas/releases/tag/${release.version}`,
+        `https://github.com/lmdatech/gta6-leonida-atlas/releases/tag/${release.version}`,
       );
       expect(markup).toContain(release.title);
       expect(markup).toContain(release.summary);
