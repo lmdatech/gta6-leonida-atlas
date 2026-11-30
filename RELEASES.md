@@ -2,6 +2,19 @@
 
 Release history, newest first.
 
+## v0.8.3 — 2026-11-30
+
+### Release publishing
+
+- Publish releases from the current repository instead of a hard-coded owner name, and skip publication only on forks.
+- Point the README badges, package metadata, contributing guide, security report link and project page release links at `lmdatech/gta6-leonida-atlas`.
+
+### Licensing
+
+- Add a copyright notice for Emanuel de Almeida and a `NOTICE` file.
+- Ship the license texts of Leaflet, Three.js, Dexie, Zustand, Lucide, Inter and Oswald in `THIRD_PARTY_LICENSES.md` and as `third-party-licenses.txt` on the site, linked from the Licenses page.
+- Correct the Sharp note in the basemap attribution.
+
 ## v0.8.2 — 2026-11-17
 
 ### Map data and local editing
@@ -53,7 +66,7 @@ The explorer restores mapped road visibility and building occupancy, including t
 
 Validation includes 503 unit/integration tests, TypeScript, ESLint, a production build, actual Chromium views of all six regions and additional landmark/actor captures. Geometry, contact, streaming and disposal checks are included. GPU measurements were obtained with software rendering; no hardware FPS guarantee is claimed.
 
-The supplied game screenshots guide the visual interpretation. Original game models, exact building heights, comprehensive surveyed relief and rigged game characters were not supplied. New local details remain **APPROXIMATE**, and the result is a browser reconstruction with visible simplifications. See [visual verification](https://github.com/navanem/gta6-leonida-atlas/blob/v0.7.0/docs/visual-overhaul/VERIFICATION.md).
+The supplied game screenshots guide the visual interpretation. Original game models, exact building heights, comprehensive surveyed relief and rigged game characters were not supplied. New local details remain **APPROXIMATE**, and the result is a browser reconstruction with visible simplifications. See [visual verification](https://github.com/lmdatech/gta6-leonida-atlas/blob/v0.7.0/docs/visual-overhaul/VERIFICATION.md).
 
 ## v0.6.2 — 2026-09-06
 
