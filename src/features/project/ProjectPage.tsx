@@ -258,6 +258,32 @@ function Credits() {
         Community cartography and official references keep their own sources and
         rights.
       </p>
+      <Section title="GTA6SafeCode">
+        <p>
+          Safe, door and computer codes come from the open dataset by{" "}
+          <a href="https://gta6safecode.com/" target="_blank" rel="noreferrer">
+            GTA6SafeCode
+          </a>
+          , licensed under{" "}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            rel="license noreferrer"
+            target="_blank"
+          >
+            CC BY 4.0
+          </a>
+          . The atlas ships a pinned snapshot of{" "}
+          <a
+            href="https://github.com/mossepoch/gta6-safe-codes/tree/51455d5721c85aa1b7d84d8453de621f8d24c0bc"
+            target="_blank"
+            rel="noreferrer"
+          >
+            commit 51455d5
+          </a>{" "}
+          (113 records, 100 with approximate positions). Codes stay hidden until
+          you tap, and each place links back to its guide page.
+        </p>
+      </Section>
       <Section title="GTADB / Map GTA">
         <p>
           GTA VI Landmarks Data and GTA VI Map Tiles are provided by{" "}

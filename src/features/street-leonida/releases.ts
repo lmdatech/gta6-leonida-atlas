@@ -11,6 +11,21 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.8.5",
+    date: "2026-12-04",
+    title: "Safe and door codes",
+    summary:
+      "A new map layer with 113 safe, door and computer codes from GTA6SafeCode, hidden until you tap.",
+    status: "public",
+    highlights: [
+      "100 records have approximate positions; each shows its verification status and links to its guide page.",
+      "Codes and clues are spoilers: they stay hidden until you choose to show them.",
+    ],
+    verification: [
+      "The release workflow checks the production build and browser flows in Chromium and WebKit.",
+    ],
+  },
+  {
     version: "v0.8.4",
     date: "2026-11-30",
     title: "Expanded GTADB landmark catalogue",

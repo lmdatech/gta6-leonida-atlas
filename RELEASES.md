@@ -2,6 +2,16 @@
 
 Release history, newest first.
 
+## v0.8.5 — 2026-12-04
+
+### Safe and door codes
+
+- Add a "Safe & door codes" map layer from the open [GTA6SafeCode](https://gta6safecode.com/) dataset (CC BY 4.0), pinned to commit `51455d5`: 113 records, 100 with approximate positions. The other 13 stay searchable without a map pin.
+- Codes, alternative codes and in-game clues stay hidden until you tap "Show code (spoiler)". The verification status (verified, reported or conflicting) is always visible, and each place links to its GTA6SafeCode guide page.
+- The snapshot is bundled and cached for offline use. Attribution is on the credits page and in `THIRD_PARTY_LICENSES.md`.
+
+Thanks to mossepoch for the dataset, the coordinates and the license file ([#46](https://github.com/lmdatech/gta6-leonida-atlas/issues/46)).
+
 ## v0.8.4 — 2026-11-30
 
 ### Map data

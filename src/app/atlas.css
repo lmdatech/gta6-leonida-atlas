@@ -1080,3 +1080,8 @@ h3 {
     padding-bottom: 18px;
   }
 }
+
+.safe-code-value code {
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+}

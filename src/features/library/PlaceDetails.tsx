@@ -1,21 +1,77 @@
-import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Check, ExternalLink, MapPin, Move, Pencil, Star, X } from 'lucide-react';
-import type { Place } from '../../domain/types';
-import { atlasRepository, ConflictError } from '../../db/repository';
+import { useEffect, useRef, useState } from "react";
+import {
+  Bookmark,
+  Check,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  MapPin,
+  Move,
+  Pencil,
+  Star,
+  X,
+} from "lucide-react";
+import type { Place, SafeInfo } from "../../domain/types";
+import { atlasRepository, ConflictError } from "../../db/repository";
 import {
   saveLocal,
   useMapStore,
   usePersistenceStore,
   useUiStore,
   useUserStore,
-} from '../../stores/atlas';
-import { finishNoteSave, reconcileNoteDraft, type NoteDraft } from './note-draft';
-import { getResearchForPlace } from '../street-leonida/leonida-research';
-import RegionalResearch from './RegionalResearch';
+} from "../../stores/atlas";
+import {
+  finishNoteSave,
+  reconcileNoteDraft,
+  type NoteDraft,
+} from "./note-draft";
+import { getResearchForPlace } from "../street-leonida/leonida-research";
+import RegionalResearch from "./RegionalResearch";
+
+function SafeCodes({ safe }: { safe: SafeInfo }) {
+  // Mounted with key={place.id}, so the reveal resets whenever another place is selected.
+  const [shown, setShown] = useState(false);
+  return (
+    <section className="detail-section safe-codes" aria-label="Keypad code">
+      <p className="evidence-label">
+        {safe.kind === "safe"
+          ? "Safe"
+          : safe.kind === "door"
+            ? "Door"
+            : "Computer"}{" "}
+        code · {safe.status}
+        {safe.status === "conflicting" ? " (sources disagree)" : ""}
+      </p>
+      <button
+        className="button"
+        aria-expanded={shown}
+        onClick={() => setShown((v) => !v)}
+      >
+        {shown ? <EyeOff size={16} /> : <Eye size={16} />}
+        {shown ? "Hide code (spoiler)" : "Show code (spoiler)"}
+      </button>
+      {shown && (
+        <>
+          <p className="safe-code-value">
+            <code>{safe.code}</code>
+          </p>
+          {safe.altCodes.length > 0 && (
+            <p>Other reported: {safe.altCodes.join(", ")}</p>
+          )}
+          {safe.clue && <p className="description">Clue: {safe.clue}</p>}
+        </>
+      )}
+    </section>
+  );
+}
 
 export default function PlaceDetails({ place }: { place: Place }) {
-  const favorite = useUserStore((s) => s.favorites.some((f) => f.placeId === place.id));
-  const savedNote = useUserStore((s) => s.notes.find((n) => n.placeId === place.id)?.text ?? '');
+  const favorite = useUserStore((s) =>
+    s.favorites.some((f) => f.placeId === place.id),
+  );
+  const savedNote = useUserStore(
+    (s) => s.notes.find((n) => n.placeId === place.id)?.text ?? "",
+  );
   const savedRevision = useUserStore(
     (s) => s.notes.find((n) => n.placeId === place.id)?.updatedAt ?? null,
   );
@@ -32,10 +88,12 @@ export default function PlaceDetails({ place }: { place: Place }) {
   const [noteBusy, setNoteBusy] = useState(false);
   useEffect(() => {
     if (!saving.current)
-      setDraft((current) => reconcileNoteDraft(current, savedNote, savedRevision));
+      setDraft((current) =>
+        reconcileNoteDraft(current, savedNote, savedRevision),
+      );
   }, [savedNote, savedRevision]);
   const [copied, setCopied] = useState(false);
-  const isPersonal = place.evidence === 'personal';
+  const isPersonal = place.evidence === "personal";
   const research = getResearchForPlace(place);
   async function saveNote() {
     if (saving.current || !draft.dirty || draft.conflict) return;
@@ -45,7 +103,11 @@ export default function PlaceDetails({ place }: { place: Place }) {
     let conflict = false;
     const ok = await saveLocal(async () => {
       try {
-        await atlasRepository.saveNote(place.id, captured.text, captured.revision);
+        await atlasRepository.saveNote(
+          place.id,
+          captured.text,
+          captured.revision,
+        );
       } catch (error) {
         conflict = error instanceof ConflictError;
         throw error;
@@ -54,26 +116,33 @@ export default function PlaceDetails({ place }: { place: Place }) {
     saving.current = false;
     setNoteBusy(false);
     if (ok) {
-      const persisted = useUserStore.getState().notes.find((n) => n.placeId === place.id);
+      const persisted = useUserStore
+        .getState()
+        .notes.find((n) => n.placeId === place.id);
       setDraft((current) =>
         finishNoteSave(current, captured, {
-          text: persisted?.text ?? '',
+          text: persisted?.text ?? "",
           revision: persisted?.updatedAt ?? null,
         }),
       );
-      setNoteSaved((persisted?.text ?? '') === (captured.text.trim() ? captured.text : ''));
-    } else if (conflict) setDraft((current) => ({ ...current, conflict: true }));
+      setNoteSaved(
+        (persisted?.text ?? "") === (captured.text.trim() ? captured.text : ""),
+      );
+    } else if (conflict)
+      setDraft((current) => ({ ...current, conflict: true }));
   }
   async function addToCollection(id: string) {
     const collection = collections.find((c) => c.id === id);
     if (!collection) return;
-    await saveLocal(() => atlasRepository.addCollectionPlace(collection.id, place.id));
+    await saveLocal(() =>
+      atlasRepository.addCollectionPlace(collection.id, place.id),
+    );
   }
   async function share() {
     const url = new URL(window.location.href);
-    url.search = '';
-    url.hash = '';
-    url.searchParams.set('place', place.id);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("place", place.id);
     try {
       await navigator.clipboard.writeText(url.href);
       setCopied(true);
@@ -84,7 +153,9 @@ export default function PlaceDetails({ place }: { place: Place }) {
   return (
     <aside className="detail-panel" aria-label="Place details">
       <header className="panel-heading">
-        <span className="eyebrow">{isPersonal ? 'PERSONAL PLACE' : 'PLACE DETAILS'}</span>
+        <span className="eyebrow">
+          {isPersonal ? "PERSONAL PLACE" : "PLACE DETAILS"}
+        </span>
         <button
           className="icon-button"
           aria-label="Close place details"
@@ -100,22 +171,27 @@ export default function PlaceDetails({ place }: { place: Place }) {
         </div>
         <p className="evidence-label">
           {isPersonal
-            ? 'Personal marker · on this device'
+            ? "Personal marker · on this device"
             : !place.position
-              ? 'No mapped position'
-              : place.evidence === 'uncertain'
-                ? 'Uncertain entry · approximate placement'
-                : 'Community placement · approximate'}
+              ? "No mapped position"
+              : place.evidence === "uncertain"
+                ? "Uncertain entry · approximate placement"
+                : "Community placement · approximate"}
         </p>
         <button
           disabled={!ready}
-          className={`button ${favorite ? 'selected' : ''}`}
-          onClick={() => void saveLocal(() => atlasRepository.toggleFavorite(place.id))}
+          className={`button ${favorite ? "selected" : ""}`}
+          onClick={() =>
+            void saveLocal(() => atlasRepository.toggleFavorite(place.id))
+          }
         >
-          <Star size={18} fill={favorite ? 'currentColor' : 'none'} />
-          {favorite ? 'Saved to favorites' : 'Add to favorites'}
+          <Star size={18} fill={favorite ? "currentColor" : "none"} />
+          {favorite ? "Saved to favorites" : "Add to favorites"}
         </button>
-        {place.description && <p className="description">{place.description}</p>}
+        {place.description && (
+          <p className="description">{place.description}</p>
+        )}
+        {place.safe && <SafeCodes key={place.id} safe={place.safe} />}
         <dl className="place-meta">
           <div>
             <dt>Category</dt>
@@ -136,9 +212,16 @@ export default function PlaceDetails({ place }: { place: Place }) {
             </div>
           )}
         </dl>
-        {place.tags.length > 0 && <p className="tags">{place.tags.join(' · ')}</p>}
+        {place.tags.length > 0 && (
+          <p className="tags">{place.tags.join(" · ")}</p>
+        )}
         {place.source.url && (
-          <a className="source-link" href={place.source.url} target="_blank" rel="noreferrer">
+          <a
+            className="source-link"
+            href={place.source.url}
+            target="_blank"
+            rel="noreferrer"
+          >
             {place.source.title}
             <ExternalLink size={13} />
           </a>
@@ -170,21 +253,21 @@ export default function PlaceDetails({ place }: { place: Place }) {
               onClick={() => void saveNote()}
             >
               {noteBusy ? (
-                'Saving…'
+                "Saving…"
               ) : noteSaved ? (
                 <>
                   <Check size={14} />
                   Saved
                 </>
               ) : (
-                'Save note'
+                "Save note"
               )}
             </button>
           </div>
           {draft.conflict && (
             <div className="inline-error" role="alert">
-              This note changed elsewhere or could not be saved. Your draft is preserved here. Copy
-              it before loading the latest saved note.
+              This note changed elsewhere or could not be saved. Your draft is
+              preserved here. Copy it before loading the latest saved note.
               <button
                 className="text-button"
                 onClick={() => {
@@ -211,7 +294,9 @@ export default function PlaceDetails({ place }: { place: Place }) {
             onChange={(e) => void addToCollection(e.target.value)}
           >
             <option value="">
-              {collections.length ? 'Select a collection…' : 'Create a collection in Saved'}
+              {collections.length
+                ? "Select a collection…"
+                : "Create a collection in Saved"}
             </option>
             {collections.map((c) => (
               <option key={c.id} value={c.id}>
@@ -229,7 +314,9 @@ export default function PlaceDetails({ place }: { place: Place }) {
                   className="icon-button"
                   aria-label={`Remove from ${c.name}`}
                   onClick={() =>
-                    void saveLocal(() => atlasRepository.removeCollectionPlace(c.id, place.id))
+                    void saveLocal(() =>
+                      atlasRepository.removeCollectionPlace(c.id, place.id),
+                    )
                   }
                 >
                   <X size={14} />
@@ -251,7 +338,7 @@ export default function PlaceDetails({ place }: { place: Place }) {
               className="button"
               disabled={!ready}
               onClick={() => {
-                useMapStore.getState().setEditor('move');
+                useMapStore.getState().setEditor("move");
                 useUiStore.getState().setSidebar(false);
               }}
             >
@@ -261,7 +348,7 @@ export default function PlaceDetails({ place }: { place: Place }) {
           </div>
         ) : (
           <button className="text-button" onClick={() => void share()}>
-            {copied ? 'Link copied' : 'Copy place link'}
+            {copied ? "Link copied" : "Copy place link"}
           </button>
         )}
       </div>
