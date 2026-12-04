@@ -3,7 +3,16 @@ export interface Position {
   x: number;
   y: number;
 }
-export type Category = 'region' | 'landmark' | 'nature' | 'transport' | 'business' | 'personal';
+export type Category =
+  "region" | "landmark" | "nature" | "transport" | "business" | "personal";
+export interface SafeInfo {
+  code: string;
+  altCodes: string[];
+  kind: "safe" | "door" | "password";
+  status: "verified" | "reported" | "conflicting";
+  where: string;
+  clue: string;
+}
 export interface Place {
   id: string;
   title: string;
@@ -14,7 +23,9 @@ export interface Place {
   tags: string[];
   region: string;
   source: { title: string; url: string; license?: string };
-  evidence: 'approximate' | 'uncertain' | 'personal';
+  evidence: "approximate" | "uncertain" | "personal";
+  /** Spoiler data from a pinned community dataset; never included in search text. */
+  safe?: SafeInfo;
 }
 export interface PersonalMarker {
   id: string;
@@ -22,7 +33,7 @@ export interface PersonalMarker {
   description: string;
   category: Category;
   position: Position;
-  icon: 'pin' | 'star' | 'flag';
+  icon: "pin" | "star" | "flag";
   createdAt: string;
   updatedAt: string;
 }
@@ -55,7 +66,7 @@ export interface UserData {
   preferences: Preferences;
 }
 export interface Backup extends UserData {
-  format: 'leonida-atlas';
+  format: "leonida-atlas";
   version: 2;
   exportedAt: string;
 }
@@ -76,10 +87,10 @@ export interface LayerDefinition {
 }
 export interface Filters {
   query: string;
-  category: Category | 'all';
+  category: Category | "all";
   favoritesOnly: boolean;
   personalOnly: boolean;
-  evidence: 'all' | 'approximate' | 'uncertain';
+  evidence: "all" | "approximate" | "uncertain";
   collectionId: string | null;
 }
 export const DEFAULT_PREFERENCES: Preferences = {

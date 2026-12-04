@@ -24,6 +24,17 @@ Adaptations made in this repository may include coordinate transforms, filtering
 
 Data originating from `gtadb.org` remains under CC BY 4.0 and must retain attribution.
 
+## GTA6SafeCode safe and door codes
+
+Safe, door and computer codes come from https://github.com/mossepoch/gta6-safe-codes, maintained by [GTA6SafeCode](https://gta6safecode.com/).
+
+- Pinned commit: `51455d5721c85aa1b7d84d8453de621f8d24c0bc`
+- Snapshot: `public/assets/street-leonida/maps/safes-51455d5.json` (unmodified `data/safes.json`)
+- Data license: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/
+- Attribution: GTA6SafeCode, https://gta6safecode.com/. No endorsement is implied.
+
+Positions are approximate, as stated by the maintainer. Codes are hidden in the interface until the user taps.
+
 ## GTADB code
 
 If code is copied directly from `gtadb.org`, it remains subject to that project's MIT license and copyright notices. This release is structured to keep direct third-party code notices here when applicable.

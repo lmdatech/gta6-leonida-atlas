@@ -55,7 +55,9 @@ function markerIcon(
           : '•'
       : group.places[0]?.layerId === 'uncertain'
         ? '?'
-        : '•';
+        : group.places[0]?.layerId === 'safes'
+          ? '#'
+          : '•';
   const size = cluster ? 38 : Math.max(24, (layer?.style.radius ?? 6) * 2 + 10);
   return L.divIcon({
     html: content,
