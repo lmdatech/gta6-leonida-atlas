@@ -205,6 +205,7 @@ const precache = [
   ...assets.filter((url) => !threeDimensionalAssets.includes(url)),
   `${base}assets/gta6-leonida-atlas/basemap.svg`,
   `${base}assets/street-leonida/maps/gtadb-landmarks-b1dcf10.json`,
+  `${base}assets/street-leonida/maps/safes-51455d5.json`,
 ];
 const contentHash = createHash("sha256").update(
   html + JSON.stringify([precache, threeDimensionalAssets]),
