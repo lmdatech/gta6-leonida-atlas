@@ -56,7 +56,7 @@ The optional 3D explorer preserves the project's existing reconstructed world. T
 
 <a href="https://gta6state.com/gta6-leonida-atlas/"><img src="https://img.shields.io/badge/OPEN_THE_LIVE_ATLAS-FF4F91?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Open the live Leonida Atlas"></a>
 
-Current release: **v0.8.3** · [Release notes](RELEASES.md) · [All GitHub releases](https://github.com/lmdatech/gta6-leonida-atlas/releases)
+Current release: **v0.8.4** · [Release notes](RELEASES.md) · [All GitHub releases](https://github.com/lmdatech/gta6-leonida-atlas/releases)
 
 </div>
 
@@ -170,7 +170,7 @@ Read the [production deployment guide](deploy/README.md) for hostname, path and 
 
 ## Data, evidence and accuracy
 
-The pinned public catalogue is derived from **GTADB / Map GTA contributors** under **CC BY 4.0**. It currently contains 3,431 GTADB records—3,340 positioned and 91 without coordinates—plus six regional entries.
+The pinned public catalogue is derived from **GTADB / Map GTA contributors** under **CC BY 4.0**. It currently contains 5,066 GTADB records—4,976 positioned and 90 without coordinates—plus six regional entries.
 
 Stable source IDs and evidence are preserved. Approximate placements are labeled as approximate, and missing geography stays unknown. See the [methodology](docs/METHODOLOGY.md) and [third-party notices](THIRD_PARTY_LICENSES.md).
 

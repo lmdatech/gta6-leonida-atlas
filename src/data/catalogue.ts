@@ -115,7 +115,7 @@ export function loadCatalogue(): Promise<Place[]> {
   if (!catalogueRequest) {
     const base = import.meta.env.BASE_URL ?? '/';
     catalogueRequest = fetch(
-      `${base.endsWith('/') ? base : `${base}/`}assets/street-leonida/maps/gtadb-landmarks-5c1d69f.json`,
+      `${base.endsWith('/') ? base : `${base}/`}assets/street-leonida/maps/gtadb-landmarks-b1dcf10.json`,
     )
       .then(async (response) => {
         if (!response.ok)

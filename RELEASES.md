@@ -2,6 +2,12 @@
 
 Release history, newest first.
 
+## v0.8.4 — 2026-11-30
+
+### Map data
+
+- Refresh the GTADB landmark catalogue to the November 29 revision. The map includes 5,066 community records (4,976 positioned, 90 without coordinates) and six regions. All 3,431 previous landmark identifiers remain available to local favorites, collections and notes. 1,635 records are new and 1,389 existing records changed upstream.
+
 ## v0.8.3 — 2026-11-30
 
 ### Release publishing
