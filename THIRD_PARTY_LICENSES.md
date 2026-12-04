@@ -14,7 +14,7 @@ Some data and cartographic source material used by GTA6 Leonida Atlas originates
 
 - Source: https://github.com/rolux/gtadb.org
 - Map: https://map.gtadb.org
-- Pinned landmark catalogue revision: `b1dcf103283475a78c4eabff15eb7718c4d3e0bc`
+- Pinned landmark catalogue revision: `c47b7afd83b5578cfd4a8ecda4cb38684eeab658`
 - Pinned Yanis v16 basemap revision: `7c3f8c295d64254e6b6d269b77c6f84fc4339f9c`
 - Data license: Creative Commons Attribution 4.0 International (`CC BY 4.0`)
 - License URL: https://creativecommons.org/licenses/by/4.0/

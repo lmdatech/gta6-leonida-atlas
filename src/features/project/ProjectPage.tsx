@@ -296,7 +296,7 @@ function Credits() {
         <p>
           The pinned revision is{" "}
           <code className="project-revision">{GTADB_REVISION}</code>. The
-          catalogue contains 5,066 records: 4,976 positioned records and 90
+          catalogue contains 5,723 records: 5,629 positioned records and 94
           without coordinates.
         </p>
         <p>

@@ -1,7 +1,7 @@
 /** Immutable provenance for the GTADB community-reconstruction input. */
 export const GTADB_SOURCE = 'https://github.com/rolux/gtadb.org' as const;
 export const GTADB_BASEMAP_REVISION = '7c3f8c295d64254e6b6d269b77c6f84fc4339f9c' as const;
-export const GTADB_REVISION = 'b1dcf103283475a78c4eabff15eb7718c4d3e0bc' as const;
+export const GTADB_REVISION = 'c47b7afd83b5578cfd4a8ecda4cb38684eeab658' as const;
 export const GTADB_LICENSE = 'CC BY 4.0' as const;
 export const GTADB_PREFERRED_SOURCE = 'https://map.gtadb.org' as const;
 export const GTADB_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/' as const;
@@ -12,7 +12,7 @@ export const GTADB_PRESENTATION_NOTICE =
 export const GTADB_ATTRIBUTION =
   `GTADB / Map GTA community reconstruction · preferred source ${GTADB_PREFERRED_SOURCE} · ${GTADB_LICENSE} ${GTADB_LICENSE_URL} · pinned revision ${GTADB_REVISION} · ${GTADB_PRESENTATION_NOTICE} · not an official Rockstar map` as const;
 export const GTADB_SNAPSHOT_SHA256 =
-  'a0665d248b81c10b27d01a773e391337f0f26119ecc4259d5c4047b406ab17a3' as const;
+  '6747e81f901e191dcd905f3e24f243ae4a9e73fadcb0651aef1af1aaaa9fede1' as const;
 
 export type GtadbCoordinate = readonly [number, number];
 export type GtadbPhotoSize = readonly [number, number];

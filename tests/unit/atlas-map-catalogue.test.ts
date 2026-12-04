@@ -2,15 +2,15 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogueFromSnapshot, markerToPlace } from '../../src/data/catalogue';
 
-const snapshot = JSON.parse(readFileSync(new URL('../../public/assets/street-leonida/maps/gtadb-landmarks-b1dcf10.json', import.meta.url), 'utf8'));
+const snapshot = JSON.parse(readFileSync(new URL('../../public/assets/street-leonida/maps/gtadb-landmarks-c47b7af.json', import.meta.url), 'utf8'));
 
 describe('Atlas searchable catalogue', () => {
-  it('retains all 5,066 community records and six regions, including 90 unpositioned records', () => {
+  it('retains all 5,723 community records and six regions, including 94 unpositioned records', () => {
     const places = catalogueFromSnapshot(snapshot);
-    expect(places).toHaveLength(5072);
-    expect(places.filter(p => p.position === null)).toHaveLength(90);
+    expect(places).toHaveLength(5729);
+    expect(places.filter(p => p.position === null)).toHaveLength(94);
     expect(places.filter(p => p.layerId === 'regions')).toHaveLength(6);
-    expect(new Set(places.map(p => p.id)).size).toBe(5072);
+    expect(new Set(places.map(p => p.id)).size).toBe(5729);
   });
   it('uses only source game coordinates and keeps approximate and uncertain evidence explicit', () => {
     const places = catalogueFromSnapshot(snapshot);
