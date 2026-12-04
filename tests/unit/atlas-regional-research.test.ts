@@ -15,7 +15,7 @@ import {
 const snapshot = JSON.parse(
   readFileSync(
     new URL(
-      "../../public/assets/street-leonida/maps/gtadb-landmarks-b1dcf10.json",
+      "../../public/assets/street-leonida/maps/gtadb-landmarks-c47b7af.json",
       import.meta.url,
     ),
     "utf8",

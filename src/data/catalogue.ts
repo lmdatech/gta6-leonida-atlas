@@ -231,7 +231,7 @@ export function loadCatalogue(): Promise<Place[]> {
       )
       .catch((): Place[] => []);
     catalogueRequest = fetch(
-      `${root}assets/street-leonida/maps/gtadb-landmarks-b1dcf10.json`,
+      `${root}assets/street-leonida/maps/gtadb-landmarks-c47b7af.json`,
     )
       .then(async (response) => {
         if (!response.ok)
