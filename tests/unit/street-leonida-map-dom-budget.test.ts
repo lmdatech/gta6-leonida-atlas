@@ -14,7 +14,7 @@ describe('Street Leonida atlas DOM budget', () => {
   it('keeps the complete searchable catalogue while windowing visible SVG markers', async () => {
     const snapshot = JSON.parse(
       await readFile(
-        `${root}/public/assets/street-leonida/maps/gtadb-landmarks-c47b7af.json`,
+        `${root}/public/assets/street-leonida/maps/gtadb-landmarks-7c64dae.json`,
         'utf8',
       ),
     ) as GtadbMapSnapshot;
@@ -29,8 +29,8 @@ describe('Street Leonida atlas DOM budget', () => {
     const result = renderGtadbLandmarkLayer(layer, snapshot);
     const domMarkers = layer.innerHTML.match(/data-gtadb-id="/g)?.length ?? 0;
 
-    expect(result.catalogueCount).toBe(5_723);
-    expect(result.renderedCount).toBe(5_629);
+    expect(result.catalogueCount).toBe(5_742);
+    expect(result.renderedCount).toBe(5_648);
     expect(domMarkers).toBeGreaterThan(40);
     expect(domMarkers).toBeLessThanOrEqual(GTADB_MAP_MARKER_DOM_BUDGET);
     expect(attributes.get('data-gtadb-dom-marker-count')).toBe(String(domMarkers));

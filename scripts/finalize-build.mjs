@@ -204,8 +204,8 @@ const precache = [
   `${base}favicon.svg`,
   ...assets.filter((url) => !threeDimensionalAssets.includes(url)),
   `${base}assets/gta6-leonida-atlas/basemap.svg`,
-  `${base}assets/street-leonida/maps/gtadb-landmarks-c47b7af.json`,
-  `${base}assets/street-leonida/maps/safes-51455d5.json`,
+  `${base}assets/street-leonida/maps/gtadb-landmarks-7c64dae.json`,
+  `${base}assets/street-leonida/maps/safes-bd1ba66.json`,
 ];
 const contentHash = createHash("sha256").update(
   html + JSON.stringify([precache, threeDimensionalAssets]),

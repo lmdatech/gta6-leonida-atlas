@@ -14,7 +14,7 @@ Some data and cartographic source material used by GTA6 Leonida Atlas originates
 
 - Source: https://github.com/rolux/gtadb.org
 - Map: https://map.gtadb.org
-- Pinned landmark catalogue revision: `c47b7afd83b5578cfd4a8ecda4cb38684eeab658`
+- Pinned landmark catalogue revision: `7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1`
 - Pinned Yanis v16 basemap revision: `7c3f8c295d64254e6b6d269b77c6f84fc4339f9c`
 - Data license: Creative Commons Attribution 4.0 International (`CC BY 4.0`)
 - License URL: https://creativecommons.org/licenses/by/4.0/
@@ -28,8 +28,8 @@ Data originating from `gtadb.org` remains under CC BY 4.0 and must retain attrib
 
 Safe, door and computer codes come from https://github.com/mossepoch/gta6-safe-codes, maintained by [GTA6SafeCode](https://gta6safecode.com/).
 
-- Pinned commit: `51455d5721c85aa1b7d84d8453de621f8d24c0bc`
-- Snapshot: `public/assets/street-leonida/maps/safes-51455d5.json` (unmodified `data/safes.json`)
+- Pinned commit: `bd1ba668f6121cc80c21e3388ed0d100105ed584`
+- Snapshot: `public/assets/street-leonida/maps/safes-bd1ba66.json` (unmodified `data/safes.json`)
 - Data license: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/
 - Attribution: GTA6SafeCode, https://gta6safecode.com/. No endorsement is implied.
 

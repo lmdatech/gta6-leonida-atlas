@@ -17,12 +17,12 @@ import {
 /** @deprecated Compatibility metadata; new code should consume the pinned GTADB snapshot. */
 export const STATE_OF_LEONIDA_COMMUNITY_MAP = {
   sourceUrl: GTADB_SOURCE,
-  localSource: 'gtadb-landmarks-c47b7af.json',
-  assetUrl: publicPath('assets/street-leonida/maps/gtadb-landmarks-c47b7af.json'),
+  localSource: 'gtadb-landmarks-7c64dae.json',
+  assetUrl: publicPath('assets/street-leonida/maps/gtadb-landmarks-7c64dae.json'),
   version: GTADB_REVISION,
-  versionDate: '2026-12-03',
-  markerCount: 5723,
-  positionedMarkerCount: 5629,
+  versionDate: '2026-12-05',
+  markerCount: 5742,
+  positionedMarkerCount: 5648,
   unpositionedMarkerCount: 94,
   status: 'community-estimate',
 } as const;

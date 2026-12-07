@@ -200,21 +200,21 @@ describe('GTADB catalogue normalization', () => {
       GTADB_SOURCE: 'https://github.com/rolux/gtadb.org',
       GTADB_PREFERRED_SOURCE: 'https://map.gtadb.org',
       GTADB_PINNED_DATA_URL:
-        'https://github.com/rolux/gtadb.org/blob/c47b7afd83b5578cfd4a8ecda4cb38684eeab658/map/data/6/landmarks.json',
-      GTADB_REVISION: 'c47b7afd83b5578cfd4a8ecda4cb38684eeab658',
+        'https://github.com/rolux/gtadb.org/blob/7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1/map/data/6/landmarks.json',
+      GTADB_REVISION: '7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1',
       GTADB_LICENSE: 'CC BY 4.0',
       GTADB_LICENSE_URL: 'https://creativecommons.org/licenses/by/4.0/',
       GTADB_PRESENTATION_NOTICE:
         'transformed presentation · deterministic, pixel-aligned transform · community placement APPROXIMATE · approximate visualization scale',
       GTADB_ATTRIBUTION:
-        'GTADB / Map GTA community reconstruction · preferred source https://map.gtadb.org · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · pinned revision c47b7afd83b5578cfd4a8ecda4cb38684eeab658 · transformed presentation · deterministic, pixel-aligned transform · community placement APPROXIMATE · approximate visualization scale · not an official Rockstar map',
-      GTADB_SNAPSHOT_SHA256: '6747e81f901e191dcd905f3e24f243ae4a9e73fadcb0651aef1af1aaaa9fede1',
+        'GTADB / Map GTA community reconstruction · preferred source https://map.gtadb.org · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · pinned revision 7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1 · transformed presentation · deterministic, pixel-aligned transform · community placement APPROXIMATE · approximate visualization scale · not an official Rockstar map',
+      GTADB_SNAPSHOT_SHA256: '7c43597876c36ff6a64d40ccbbd0d61bcf567e2ad616295568ec50be79e5fb53',
     });
   });
 
   it('ships the complete, attributed normalized snapshot (catches partial or unpinned sync output)', () => {
     const snapshotPath = new URL(
-      '../../public/assets/street-leonida/maps/gtadb-landmarks-c47b7af.json',
+      '../../public/assets/street-leonida/maps/gtadb-landmarks-7c64dae.json',
       import.meta.url,
     );
     const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8')) as {
@@ -234,19 +234,19 @@ describe('GTADB catalogue normalization', () => {
       attribution: GTADB_ATTRIBUTION,
     });
     expect(snapshot.counts).toEqual({
-      recordCount: 5_723,
-      positionedCount: 5_629,
+      recordCount: 5_742,
+      positionedCount: 5_648,
       unpositionedCount: 94,
-      knownNameCount: 1_894,
-      unknownNameCount: 3_829,
+      knownNameCount: 1_899,
+      unknownNameCount: 3_843,
     });
-    expect(snapshot.landmarks).toHaveLength(5_723);
+    expect(snapshot.landmarks).toHaveLength(5_742);
 
     expect(
       snapshot.landmarks
         .filter(({ inGameAddress }) => !inGameAddress.trim())
         .map(({ id, confidence, evidence }) => ({ id, confidence, name: evidence.name })),
-    ).toHaveLength(505);
+    ).toHaveLength(501);
     expect(
       snapshot.landmarks.filter(
         ({ inGameAddress, confidence }) => !inGameAddress.trim() && confidence !== 'UNKNOWN',
@@ -307,7 +307,7 @@ describe('GTADB catalogue normalization', () => {
       )
       .digest('hex');
     expect(sourceValueDigest).toBe(
-      'f509ffd6544b13684cf54467691689fafcb0aaaac75f00ec211d867cb66db22c',
+      '0cb7a5bd102ef891ddd5baac5ec890c7e6b9aa150c6dead6d46df8905f564008',
     );
   });
 });

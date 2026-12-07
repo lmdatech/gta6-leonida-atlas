@@ -12,9 +12,9 @@ GTA6 Leonida Atlas separates visual references, community-estimated data and loc
 
 The public basemap is a generalized, recolored presentation derived from pinned GTADB / Map GTA community source material. It is not an official Rockstar map.
 
-The landmark catalogue and basemap have separate pins. The December 3, 2026
-landmark refresh uses GTADB commit `c47b7afd83b5578cfd4a8ecda4cb38684eeab658` and keeps
-all 5,066 previous identifiers. It adds 657 records, with 5,629 positioned and
+The landmark catalogue and basemap have separate pins. The December 5, 2026
+landmark refresh uses GTADB commit `7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1` and keeps
+all 5,723 previous identifiers. It adds 19 records, with 5,648 positioned and
 94 unpositioned records in total. The Yanis v16 raster keeps its original pin,
 coordinate frame and provenance. Existing saved places still refer to the same
 IDs. A public map position may move when the source record changes.
