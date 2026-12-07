@@ -6,7 +6,7 @@ import { filterPlaces } from "../../src/domain/filter";
 const snapshot = JSON.parse(
   readFileSync(
     new URL(
-      "../../public/assets/street-leonida/maps/safes-51455d5.json",
+      "../../public/assets/street-leonida/maps/safes-bd1ba66.json",
       import.meta.url,
     ),
     "utf8",
@@ -15,10 +15,10 @@ const snapshot = JSON.parse(
 
 describe("pinned safe-code layer", () => {
   const places = safesFromSnapshot(snapshot);
-  it("keeps all 113 records, 100 positioned, with unique ids and CC BY attribution", () => {
-    expect(places).toHaveLength(113);
-    expect(places.filter((p) => p.position)).toHaveLength(100);
-    expect(new Set(places.map((p) => p.id)).size).toBe(113);
+  it("keeps all 114 records, 99 positioned, with unique ids and CC BY attribution", () => {
+    expect(places).toHaveLength(114);
+    expect(places.filter((p) => p.position)).toHaveLength(99);
+    expect(new Set(places.map((p) => p.id)).size).toBe(114);
     expect(
       places.every(
         (p) => p.layerId === "safes" && p.source.license === "CC BY 4.0",

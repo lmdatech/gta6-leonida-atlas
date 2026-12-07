@@ -11,6 +11,21 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.8.7",
+    date: "2026-12-07",
+    title: "Fresh landmark and safe-code data",
+    summary: "5,742 community landmarks and 114 safe codes, plus dependency and security updates.",
+    status: "public",
+    highlights: [
+      "The December 5 GTADB catalogue adds 19 records and updates 75 existing ones. Positions remain approximate.",
+      "The safe-code layer now has 114 records from GTA6SafeCode. Codes stay hidden until you tap.",
+      "Dependencies are updated, including a minimatch security fix.",
+    ],
+    verification: [
+      "The release workflow checks the production build and browser flows in Chromium and WebKit.",
+    ],
+  },
+  {
     version: "v0.8.6",
     date: "2026-12-04",
     title: "Larger GTADB landmark catalogue",

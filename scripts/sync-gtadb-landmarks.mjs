@@ -4,18 +4,18 @@ import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 const GTADB_SOURCE = 'https://github.com/rolux/gtadb.org';
-const GTADB_REVISION = 'c47b7afd83b5578cfd4a8ecda4cb38684eeab658';
+const GTADB_REVISION = '7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1';
 const GTADB_LICENSE = 'CC BY 4.0';
 const GTADB_PREFERRED_SOURCE = 'https://map.gtadb.org';
 const GTADB_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 const GTADB_PRESENTATION_NOTICE =
   'transformed presentation · deterministic, pixel-aligned transform · community placement APPROXIMATE · approximate visualization scale';
 const GTADB_ATTRIBUTION = `GTADB / Map GTA community reconstruction · preferred source ${GTADB_PREFERRED_SOURCE} · ${GTADB_LICENSE} ${GTADB_LICENSE_URL} · pinned revision ${GTADB_REVISION} · ${GTADB_PRESENTATION_NOTICE} · not an official Rockstar map`;
-const GTADB_SNAPSHOT_SHA256 = '6747e81f901e191dcd905f3e24f243ae4a9e73fadcb0651aef1af1aaaa9fede1';
+const GTADB_SNAPSHOT_SHA256 = '7c43597876c36ff6a64d40ccbbd0d61bcf567e2ad616295568ec50be79e5fb53';
 const GTADB_SOURCE_PATH = 'map/data/6/landmarks.json';
 const GTADB_RAW_URL = `https://raw.githubusercontent.com/rolux/gtadb.org/${GTADB_REVISION}/${GTADB_SOURCE_PATH}`;
 const OUTPUT_PATH = fileURLToPath(
-  new URL('../public/assets/street-leonida/maps/gtadb-landmarks-c47b7af.json', import.meta.url),
+  new URL('../public/assets/street-leonida/maps/gtadb-landmarks-7c64dae.json', import.meta.url),
 );
 const UNKNOWN_NAME = /\?/;
 const GTADB_LEVEL_TAG = /^l([1-5])$/i;

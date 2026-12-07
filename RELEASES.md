@@ -2,6 +2,17 @@
 
 Release history, newest first.
 
+## v0.8.7 — 2026-12-07
+
+### Map data
+
+- Refresh the GTADB landmark catalogue to the December 5 revision. The map includes 5,742 community records (5,648 positioned, 94 without coordinates) and six regions. All 5,723 previous landmark identifiers remain available to local favorites, collections and notes. 19 records are new and 75 existing records changed upstream.
+- Refresh the GTA6SafeCode snapshot to commit `bd1ba66`: 114 records (one new, 23 updated), 99 with approximate positions. Codes stay hidden until you tap.
+
+### Dependencies
+
+- Update the development dependencies, `lucide-react`, the setup-node action and `minimatch` (security advisory fix).
+
 ## v0.8.6 — 2026-12-04
 
 ### Map data

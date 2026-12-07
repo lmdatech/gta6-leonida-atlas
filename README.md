@@ -17,7 +17,7 @@
   <img src="docs/screenshots/leonida-atlas-overview.webp" width="100%" alt="Leonida Atlas showing the full community map, search tools and clustered places">
 </a>
 
-<p><em>5,842 searchable places. One evolving community map. Your discoveries stay yours.</em></p>
+<p><em>5,862 searchable places. One evolving community map. Your discoveries stay yours.</em></p>
 
 </div>
 
@@ -32,7 +32,7 @@ Leonida Atlas turns a large community reconstruction into a fast, searchable map
 
 | Discover                                                        | Personalize                                              | Explore                                                                |
 | --------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Search 5,842 public places and six major regions.               | Save favorites, collections, notes and personal markers. | Switch from the 2D atlas to an approximate 3D reconstruction.          |
+| Search 5,862 public places and six major regions.               | Save favorites, collections, notes and personal markers. | Switch from the 2D atlas to an approximate 3D reconstruction.          |
 | Filter landmarks, nature, transport, businesses and evidence.   | Export and restore portable, validated backups.          | Use desktop, touch and keyboard navigation.                            |
 | Keep uncertain locations visible without inventing coordinates. | Store rich personal data locally in IndexedDB.           | Reopen the installed experience offline after its first complete load. |
 
@@ -56,7 +56,7 @@ The optional 3D explorer preserves the project's existing reconstructed world. T
 
 <a href="https://gta6state.com/gta6-leonida-atlas/"><img src="https://img.shields.io/badge/OPEN_THE_LIVE_ATLAS-FF4F91?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Open the live Leonida Atlas"></a>
 
-Current release: **v0.8.6** · [Release notes](RELEASES.md) · [All GitHub releases](https://github.com/lmdatech/gta6-leonida-atlas/releases)
+Current release: **v0.8.7** · [Release notes](RELEASES.md) · [All GitHub releases](https://github.com/lmdatech/gta6-leonida-atlas/releases)
 
 </div>
 
@@ -170,11 +170,11 @@ Read the [production deployment guide](deploy/README.md) for hostname, path and 
 
 ### Safe and door codes
 
-A dedicated layer lists 113 safe, door and computer codes from the open [GTA6SafeCode](https://gta6safecode.com/) dataset (CC BY 4.0). 100 have approximate map positions. Codes and clues stay hidden until you tap "Show code (spoiler)", the verification status (verified, reported or conflicting) is always visible, and every place links back to its guide page. The atlas bundles a pinned snapshot ([commit `51455d5`](https://github.com/mossepoch/gta6-safe-codes/tree/51455d5721c85aa1b7d84d8453de621f8d24c0bc)), so the layer works offline.
+A dedicated layer lists 114 safe, door and computer codes from the open [GTA6SafeCode](https://gta6safecode.com/) dataset (CC BY 4.0). 99 have approximate map positions. Codes and clues stay hidden until you tap "Show code (spoiler)", the verification status (verified, reported or conflicting) is always visible, and every place links back to its guide page. The atlas bundles a pinned snapshot ([commit `bd1ba66`](https://github.com/mossepoch/gta6-safe-codes/tree/bd1ba668f6121cc80c21e3388ed0d100105ed584)), so the layer works offline.
 
 ## Data, evidence and accuracy
 
-The pinned public catalogue is derived from **GTADB / Map GTA contributors** under **CC BY 4.0**. It currently contains 5,723 GTADB records—5,629 positioned and 94 without coordinates—plus six regional entries. The safe-code layer adds 113 records from GTA6SafeCode under the same license.
+The pinned public catalogue is derived from **GTADB / Map GTA contributors** under **CC BY 4.0**. It currently contains 5,742 GTADB records—5,648 positioned and 94 without coordinates—plus six regional entries. The safe-code layer adds 114 records from GTA6SafeCode under the same license.
 
 Stable source IDs and evidence are preserved. Approximate placements are labeled as approximate, and missing geography stays unknown. See the [methodology](docs/METHODOLOGY.md) and [third-party notices](THIRD_PARTY_LICENSES.md).
 

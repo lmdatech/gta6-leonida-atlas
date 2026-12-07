@@ -274,13 +274,13 @@ function Credits() {
           </a>
           . The atlas ships a pinned snapshot of{" "}
           <a
-            href="https://github.com/mossepoch/gta6-safe-codes/tree/51455d5721c85aa1b7d84d8453de621f8d24c0bc"
+            href="https://github.com/mossepoch/gta6-safe-codes/tree/bd1ba668f6121cc80c21e3388ed0d100105ed584"
             target="_blank"
             rel="noreferrer"
           >
-            commit 51455d5
+            commit bd1ba66
           </a>{" "}
-          (113 records, 100 with approximate positions). Codes stay hidden until
+          (114 records, 99 with approximate positions). Codes stay hidden until
           you tap, and each place links back to its guide page.
         </p>
       </Section>
@@ -296,7 +296,7 @@ function Credits() {
         <p>
           The pinned revision is{" "}
           <code className="project-revision">{GTADB_REVISION}</code>. The
-          catalogue contains 5,723 records: 5,629 positioned records and 94
+          catalogue contains 5,742 records: 5,648 positioned records and 94
           without coordinates.
         </p>
         <p>

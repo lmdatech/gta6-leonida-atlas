@@ -137,7 +137,7 @@ export function catalogueFromSnapshot(input: unknown): Place[] {
 }
 
 const SAFES_SOURCE = {
-  title: "GTA6SafeCode · commit 51455d5",
+  title: "GTA6SafeCode · commit bd1ba66",
   url: "https://gta6safecode.com/",
   license: "CC BY 4.0",
 } as const;
@@ -225,13 +225,13 @@ export function loadCatalogue(): Promise<Place[]> {
     const base = import.meta.env.BASE_URL ?? "/";
     const root = base.endsWith("/") ? base : `${base}/`;
     // The safe-code layer is optional: its failure must not hide the main catalogue.
-    const safes = fetch(`${root}assets/street-leonida/maps/safes-51455d5.json`)
+    const safes = fetch(`${root}assets/street-leonida/maps/safes-bd1ba66.json`)
       .then(async (response) =>
         response.ok ? safesFromSnapshot(await response.json()) : [],
       )
       .catch((): Place[] => []);
     catalogueRequest = fetch(
-      `${root}assets/street-leonida/maps/gtadb-landmarks-c47b7af.json`,
+      `${root}assets/street-leonida/maps/gtadb-landmarks-7c64dae.json`,
     )
       .then(async (response) => {
         if (!response.ok)
